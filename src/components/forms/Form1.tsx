@@ -152,16 +152,16 @@ const Form1: React.FC<formProps> = ({
 
     try {
       const { data } = await axios.post(
-        "https://nexon.eazotel.com/eazotel/addcontacts",
+        "https://gn.eazotel.com/api/v1/public/leads",
         {
-          Domain: "sparvhospitality",
+          domain: "sparvhospitality",
           email: formData?.EmailId,
-          Name: formData?.fullName,
-          Contact: formData?.PhoneNumber,
-          Description: `Check-in ${formData?.checkIn}, Check-out: ${formData?.checkOut},`,
-          "check_in": `${formData?.checkIn}`,
-          "check_out": `${formData?.checkOut}`,
-          created_from: "website",
+          name: formData?.fullName,
+          phone: formData?.PhoneNumber,
+          message: `Check-in ${formData?.checkIn}, Check-out: ${formData?.checkOut},`,
+          checkIn: `${formData?.checkIn}`,
+          checkOut: `${formData?.checkOut}`,
+          source: "website",
         },
         {
           headers: {
@@ -169,7 +169,7 @@ const Form1: React.FC<formProps> = ({
           },
         }
       );
-      if (data.Status) {
+      if (data.success) {
        setFormData({
           checkIn: "",
           checkOut: "",

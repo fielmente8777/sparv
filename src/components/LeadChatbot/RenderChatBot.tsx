@@ -102,19 +102,18 @@ const RenderChatBot = () => {
 
     try {
       const { data } = await axios.post(
-        "https://nexon.eazotel.com/eazotel/addcontacts",
+        "https://gn.eazotel.com/api/v1/public/leads",
         {
-          Domain: chatbotData?.domain,
-          Contact: `${phone}`,
+          domain: chatbotData?.domain,
+          phone: `${phone}`,
           email: `${email}`,
-          Description: description,
-          Name: `${name}`,
-          Remark: "",
-          Subject: null,
-          check_in: `${checkInDate}`,
-          check_out: `${checkOutDate}`,
-          numbers_of_guest: `${guest}`,
-          created_from: "Eazobot",
+          message: description,
+          name: `${name}`,
+          subject: null,
+          checkIn: `${checkInDate}`,
+          checkOut: `${checkOutDate}`,
+          guests: `${guest}`,
+          source: "Eazobot",
         },
         {
           headers: {
