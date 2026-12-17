@@ -43,7 +43,7 @@ const RenderChatBot = () => {
   });
 
   const [chatbotData, setChatbotData] = useState<ChatbotDataFlow>({
-    domain: "testmulti",
+    domain: "sparvhospitality",
     welcomeMessage: "Welcome to Eazotel! How may we help you today?",
     thankYouMessage:
       "Thank you so much for filling up the details, one of our representative will speak to you as soon as possible!",
@@ -131,18 +131,18 @@ const RenderChatBot = () => {
     try {
       const ndid = eazbotConfig?.ndid;
       const hid = eazbotConfig?.hid;
+      // the hotel's name and colour from Eazotel's booking API (gian-new)
       const { data } = await axios.get(
-        `https://nexon.eazotel.com/booking/getenginedetails/${ndid}/${hid}`
+        `https://gn.eazotel.com/api/v1/public/booking/property`,
+        { params: { ndid, hid } }
       );
-
-      console.log(data);
+      const hotel = data?.data;
 
       setChatbotData({
         ...chatbotData,
-        title: data?.Details?.HotelName,
-        theme: data?.Details?.Colors?.BackgroundColor,
-        domain: data?.Profile?.domain,
-        welcomeMessage: `Welcome to ${data?.Details?.HotelName}! How may we help you today?`,
+        title: hotel?.name,
+        theme: hotel?.brandColor || chatbotData.theme,
+        welcomeMessage: `Welcome to ${hotel?.name}! How may we help you today?`,
       });
     } catch (error) {
       console.log(error);
